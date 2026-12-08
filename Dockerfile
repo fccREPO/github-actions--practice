@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
 # Runtime stage: carry over only the venv and the app
 FROM python:3.14-slim
 
-# Apply Debian security updates so Trivy sees a patched base image
+# Apply Debian security updates to the base image
 RUN apt-get update \
     && apt-get upgrade -y \
     && rm -rf /var/lib/apt/lists/*

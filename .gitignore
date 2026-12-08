@@ -14,5 +14,3 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
-.trivy-local/
-trivy-*.json

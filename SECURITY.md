@@ -27,9 +27,8 @@ Every push and pull request to `main`, plus a weekly scheduled run, executes:
 | [CodeQL](https://codeql.github.com/) | Python source | Code-scanning alerts (see Security tab) |
 | [Bandit](https://bandit.readthedocs.io/) | Python source | High severity findings |
 | [pip-audit](https://pypi.org/project/pip-audit/) | Dependencies | Any known vulnerability |
-| [Trivy](https://trivy.dev/) | Docker image | CRITICAL or HIGH vulnerabilities |
 
-Results from CodeQL and Trivy are uploaded as SARIF to
+Results from CodeQL are uploaded as SARIF to
 **Security → Code scanning alerts** on GitHub.
 
 ### Interpreting scan results
@@ -38,8 +37,6 @@ Results from CodeQL and Trivy are uploaded as SARIF to
   severity*; Medium/Low appear in logs and should be triaged manually.
 - **pip-audit** – lists CVE/GHSA IDs per package. Upgrade or pin the affected
   package in `requirements.txt`, or document an accepted risk here.
-- **Trivy** – scans OS packages and Python libraries inside the image. Base
-  image CVEs are fixed by bumping `python:3.14-slim` in the `Dockerfile`.
 - **CodeQL** – data-flow findings in the source. Review each alert in the
   GitHub Security tab; dismiss with a justification only when it is a false
   positive.

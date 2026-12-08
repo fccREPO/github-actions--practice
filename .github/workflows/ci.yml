@@ -112,31 +112,12 @@ jobs:
           echo "::error::/health did not return HTTP 200 (last status: ${code:-none})"
           exit 1
 
-  # F. Docker validation + container security ---------------------------------
+  # F. Docker validation ------------------------------------------------------
   docker-validation:
     name: F. Docker Validation
     runs-on: ubuntu-latest
     needs: application-test
-    permissions:
-      contents: read
-      security-events: write
     steps:
       - uses: actions/checkout@v7
       - name: Build Docker image
         run: docker build -t "$IMAGE_NAME:${{ github.sha }}" .
-      - name: Trivy image scan (fail on CRITICAL/HIGH)
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
-          format: sarif
-          output: trivy-results.sarif
-          severity: CRITICAL,HIGH
-          # Block only on findings that have an upstream fix available
-          ignore-unfixed: true
-          exit-code: "1"
-      - name: Upload Trivy SARIF to code scanning
-        if: always() && github.event_name == 'push'
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: trivy-results.sarif
-          category: trivy

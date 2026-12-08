@@ -50,10 +50,9 @@ Two workflows live in `.github/workflows/`:
 | C | `security-testing` | `bandit -lll` | High severity finding |
 | D | `dependency-security` | `pip-audit` on runtime + dev requirements | Known vulnerability |
 | E | `application-test` | Starts Flask, polls `/health` | No HTTP 200 within 30 s |
-| F | `docker-validation` | `docker build`, then Trivy image scan | Build fails, or CRITICAL/HIGH CVE |
+| F | `docker-validation` | `docker build` | Build fails |
 
 Stages B–E run in parallel after A; F runs after the app test passes.
-Trivy SARIF results are uploaded to GitHub code scanning on pushes to `main`.
 
 ### `security.yml` — CodeQL
 
@@ -67,11 +66,10 @@ Python code with CodeQL and uploads SARIF to the Security tab.
 - Any dependency with a published CVE/GHSA (pip-audit)
 - `/health` not answering HTTP 200
 - Docker build errors
-- Trivy CRITICAL or HIGH vulnerabilities in the image
 
 ### Interpreting scan results
 
-See [SECURITY.md](SECURITY.md) for how to read Bandit, pip-audit, Trivy and
+See [SECURITY.md](SECURITY.md) for how to read Bandit, pip-audit and
 CodeQL output and how to triage alerts.
 
 ### Running the checks locally
