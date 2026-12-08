@@ -1,0 +1,9 @@
+# Ruff lint configuration
+line-length = 88
+target-version = "py314"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "S"]
+# S101: asserts are fine in this project's test snippets.
+# S104: binding 0.0.0.0 is required to serve from inside the Docker container.
+ignore = ["S101", "S104"]

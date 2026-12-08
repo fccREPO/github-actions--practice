@@ -1,0 +1,5 @@
+# CI / development tooling only. Never installed into the runtime image.
+black==26.12.0
+ruff==0.17.6
+bandit==1.9.4
+pip-audit==2.10.1
