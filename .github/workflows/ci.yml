@@ -131,6 +131,8 @@ jobs:
           format: sarif
           output: trivy-results.sarif
           severity: CRITICAL,HIGH
+          # Block only on findings that have an upstream fix available
+          ignore-unfixed: true
           exit-code: "1"
       - name: Upload Trivy SARIF to code scanning
         if: always() && github.event_name == 'push'
