@@ -3,10 +3,8 @@
 A minimal Flask app with a homepage and a health endpoint, wired with a
 production-quality GitHub Actions CI/CD and security pipeline.
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![Security](https://github.com/OWNER/REPO/actions/workflows/security.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/security.yml)
-
-> Replace `OWNER/REPO` in the badges above with your GitHub repository path.
+[![CI](https://github.com/fccREPO/github-actions--practice/actions/workflows/ci.yml/badge.svg)](https://github.com/fccREPO/github-actions--practice/actions/workflows/ci.yml)
+[![Security](https://github.com/fccREPO/github-actions--practice/actions/workflows/security.yml/badge.svg)](https://github.com/fccREPO/github-actions--practice/actions/workflows/security.yml)
 
 ## Endpoints
 
